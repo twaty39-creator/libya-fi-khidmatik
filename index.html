@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d63">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ليبيا في خدمتك</title>
+<style>
+:root{--navy:#123d63;--green:#15966b;--bg:#f4f7f9;--ink:#183247;--muted:#6b7d89}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#123d63,#176b69);color:#fff;padding:26px 18px 30px;border-radius:0 0 25px 25px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:55px;height:55px;border-radius:17px;background:#fff;display:grid;place-items:center;font-size:30px}
+h1{font-size:21px;margin:0 0 6px}
+header p{margin:0;color:#d7eee9;font-size:13px}
+main{padding:18px;max-width:620px;margin:auto}
+.label{font-weight:bold;margin:18px 0 10px;display:block}
+select,input{width:100%;padding:14px;border:1px solid #dce5e9;border-radius:13px;background:#fff;font:inherit;outline:none}
+.search{margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:#fff;border:1px solid #e5ecef;border-radius:17px;padding:17px 13px;text-align:right;min-height:115px;cursor:pointer}
+.tile:active{transform:scale(.98)}
+.emoji{font-size:27px;display:block;margin-bottom:9px}
+.tile strong{font-size:15px}
+.tile small{display:block;color:var(--muted);margin-top:6px;font-size:12px}
+.notice{background:#e8f4ef;border:1px solid #cde8dc;border-radius:15px;padding:14px;margin-top:18px;font-size:13px;line-height:1.7}
+.results{margin-top:18px}
+.result{background:#fff;padding:14px;border-radius:13px;margin:8px 0;border:1px solid #e5ecef}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+button{font:inherit}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <div class="logo">🇱🇾</div>
+  <div><h1>ليبيا في خدمتك</h1><p>كل خدماتك اليومية في مكان واحد</p></div>
+ </div>
+</header>
+<main>
+ <label class="label" for="city">اختر مدينتك</label>
+ <select id="city">
+  <option>بنغازي</option><option>طرابلس</option><option>مصراتة</option><option>البيضاء</option>
+  <option>سبها</option><option>الزاوية</option><option>زليتن</option><option>مدينة أخرى</option>
+ </select>
+ <input class="search" id="search" placeholder="ابحث عن خدمة أو محل..." aria-label="ابحث عن خدمة">
+ <span class="label">الخدمات الرئيسية</span>
+ <section class="grid" id="services">
+  <button class="tile" data-name="الصيدليات"><span class="emoji">💊</span><strong>الصيدليات</strong><small>ابحث عن صيدلية</small></button>
+  <button class="tile" data-name="محطات الوقود"><span class="emoji">⛽</span><strong>محطات الوقود</strong><small>معلومات المحطات</small></button>
+  <button class="tile" data-name="المحلات"><span class="emoji">🏪</span><strong>المحلات</strong><small>دليل المحلات القريبة</small></button>
+  <button class="tile" data-name="الإعلانات"><span class="emoji">📣</span><strong>الإعلانات</strong><small>بيع وشراء وخدمات</small></button>
+  <button class="tile" data-name="المواصلات"><span class="emoji">🚕</span><strong>المواصلات</strong><small>خدمات النقل</small></button>
+  <button class="tile" data-name="الطوارئ"><span class="emoji">🆘</span><strong>أرقام الطوارئ</strong><small>أرقام مهمة</small></button>
+ </section>
+ <div class="notice">ℹ️ هذه نسخة تجريبية أولية. المعلومات والخدمات ستُضاف وتُتحقق منها قبل إطلاق التطبيق للجمهور.</div>
+ <section class="results" id="results" aria-live="polite"></section>
+</main>
+<footer>ليبيا في خدمتك 🇱🇾 · النسخة التجريبية الأولى</footer>
+<script>
+const results=document.getElementById('results');
+function show(name){
+ const city=document.getElementById('city').value;
+ results.innerHTML='<div class="result"><strong>'+name+'</strong><p>سيتم عرض خدمات '+name+' في '+city+' هنا بعد إضافة البيانات والتحقق منها.</p><small>هذه ميزة تجريبية وليست دليلاً حياً حالياً.</small></div>';
+ results.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>show(b.dataset.name)));
+document.getElementById('search').addEventListener('input',e=>{
+ const q=e.target.value.trim();
+ if(!q){results.innerHTML='';return;}
+ const matches=[...document.querySelectorAll('.tile')].filter(b=>b.dataset.name.includes(q));
+ results.innerHTML=matches.length?matches.map(b=>'<div class="result">'+b.dataset.name+'</div>').join(''):'<div class="result">لا توجد أقسام مطابقة في النسخة التجريبية.</div>';
+});
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.error));}</script>
+</body>
+</html>
