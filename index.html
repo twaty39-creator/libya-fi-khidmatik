@@ -2,78 +2,127 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123d63">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="ليبيا في خدمتك - خدمات يومية ودليل محلي">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>ليبيا في خدمتك</title>
 <style>
-:root{--navy:#123d63;--green:#15966b;--bg:#f4f7f9;--ink:#183247;--muted:#6b7d89}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
-header{background:linear-gradient(135deg,#123d63,#176b69);color:#fff;padding:26px 18px 30px;border-radius:0 0 25px 25px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:55px;height:55px;border-radius:17px;background:#fff;display:grid;place-items:center;font-size:30px}
-h1{font-size:21px;margin:0 0 6px}
-header p{margin:0;color:#d7eee9;font-size:13px}
-main{padding:18px;max-width:620px;margin:auto}
-.label{font-weight:bold;margin:18px 0 10px;display:block}
-select,input{width:100%;padding:14px;border:1px solid #dce5e9;border-radius:13px;background:#fff;font:inherit;outline:none}
-.search{margin-top:12px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.tile{background:#fff;border:1px solid #e5ecef;border-radius:17px;padding:17px 13px;text-align:right;min-height:115px;cursor:pointer}
-.tile:active{transform:scale(.98)}
-.emoji{font-size:27px;display:block;margin-bottom:9px}
-.tile strong{font-size:15px}
-.tile small{display:block;color:var(--muted);margin-top:6px;font-size:12px}
-.notice{background:#e8f4ef;border:1px solid #cde8dc;border-radius:15px;padding:14px;margin-top:18px;font-size:13px;line-height:1.7}
-.results{margin-top:18px}
-.result{background:#fff;padding:14px;border-radius:13px;margin:8px 0;border:1px solid #e5ecef}
+:root{--navy:#123d63;--green:#15966b;--bg:#f3f7f8;--ink:#183247;--muted:#687d89;--line:#e2eaee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#123d63,#176b69);color:#fff;padding:25px 18px 28px;border-radius:0 0 25px 25px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:17px;background:#fff;display:grid;place-items:center;font-size:30px}
+h1{font-size:21px;margin:0 0 6px}header p{margin:0;color:#d7eee9;font-size:13px}
+main{padding:17px;max-width:680px;margin:auto}.label{font-weight:bold;margin:18px 0 9px;display:block}
+select,input,textarea{width:100%;padding:13px;border:1px solid #d8e3e8;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
+textarea{min-height:85px;resize:vertical}.search{margin-top:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 12px;text-align:right;min-height:108px;cursor:pointer;color:var(--ink)}
+.tile:active,button:active{transform:scale(.985)}.emoji{font-size:26px;display:block;margin-bottom:8px}.tile strong{font-size:15px}.tile small{display:block;color:var(--muted);margin-top:6px;font-size:12px}
+.panel,.result{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button,.linkbtn{font:inherit;border:0;border-radius:11px;padding:11px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--navy);color:white}.green{background:var(--green);color:white}.soft{background:#eaf1f4;color:var(--ink)}.danger{background:#fff0ef;color:#a3312b}
+.notice{background:#e8f4ef;border:1px solid #cde8dc;border-radius:14px;padding:13px;margin-top:16px;font-size:12px;line-height:1.8}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}.hidden{display:none!important}.result h3{margin:0 0 7px;font-size:15px}.result p{margin:5px 0;line-height:1.7}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
-button{font:inherit}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header>
- <div class="brand">
-  <div class="logo">🇱🇾</div>
-  <div><h1>ليبيا في خدمتك</h1><p>كل خدماتك اليومية في مكان واحد</p></div>
- </div>
-</header>
+<header><div class="brand"><div class="logo">🇱🇾</div><div><h1>ليبيا في خدمتك</h1><p>كل خدماتك اليومية في مكان واحد</p></div></div></header>
 <main>
  <label class="label" for="city">اختر مدينتك</label>
  <select id="city">
-  <option>بنغازي</option><option>طرابلس</option><option>مصراتة</option><option>البيضاء</option>
-  <option>سبها</option><option>الزاوية</option><option>زليتن</option><option>مدينة أخرى</option>
+  <option>طرابلس</option><option>بنغازي</option><option>مصراتة</option><option>البيضاء</option><option>سبها</option><option>الزاوية</option><option>زليتن</option><option>مدينة أخرى</option>
  </select>
- <input class="search" id="search" placeholder="ابحث عن خدمة أو محل..." aria-label="ابحث عن خدمة">
+ <input class="search" id="search" placeholder="ابحث عن صيدلية أو وقود أو إعلان..." aria-label="ابحث عن خدمة">
  <span class="label">الخدمات الرئيسية</span>
  <section class="grid" id="services">
-  <button class="tile" data-name="الصيدليات"><span class="emoji">💊</span><strong>الصيدليات</strong><small>ابحث عن صيدلية</small></button>
-  <button class="tile" data-name="محطات الوقود"><span class="emoji">⛽</span><strong>محطات الوقود</strong><small>معلومات المحطات</small></button>
-  <button class="tile" data-name="المحلات"><span class="emoji">🏪</span><strong>المحلات</strong><small>دليل المحلات القريبة</small></button>
-  <button class="tile" data-name="الإعلانات"><span class="emoji">📣</span><strong>الإعلانات</strong><small>بيع وشراء وخدمات</small></button>
-  <button class="tile" data-name="المواصلات"><span class="emoji">🚕</span><strong>المواصلات</strong><small>خدمات النقل</small></button>
-  <button class="tile" data-name="الطوارئ"><span class="emoji">🆘</span><strong>أرقام الطوارئ</strong><small>أرقام مهمة</small></button>
+  <button class="tile" data-key="pharmacy" data-name="الصيدليات"><span class="emoji">💊</span><strong>الصيدليات</strong><small>ابحث عن صيدليات على الخريطة</small></button>
+  <button class="tile" data-key="fuel" data-name="محطات الوقود"><span class="emoji">⛽</span><strong>محطات الوقود</strong><small>اعثر على محطات قريبة</small></button>
+  <button class="tile" data-key="shops" data-name="المحلات"><span class="emoji">🏪</span><strong>المحلات</strong><small>ابحث عن المحلات والأسواق</small></button>
+  <button class="tile" data-key="ads" data-name="الإعلانات"><span class="emoji">📣</span><strong>الإعلانات</strong><small>أضف إعلاناً أو تصفح الإعلانات</small></button>
+  <button class="tile" data-key="transport" data-name="المواصلات"><span class="emoji">🚕</span><strong>المواصلات</strong><small>ابحث عن خدمات النقل</small></button>
+  <button class="tile" data-key="emergency" data-name="الطوارئ"><span class="emoji">🆘</span><strong>الطوارئ</strong><small>اعثر على مستشفى أو مركز إسعاف</small></button>
  </section>
- <div class="notice">ℹ️ هذه نسخة تجريبية أولية. المعلومات والخدمات ستُضاف وتُتحقق منها قبل إطلاق التطبيق للجمهور.</div>
- <section class="results" id="results" aria-live="polite"></section>
+ <section id="results" aria-live="polite"></section>
+ <div class="notice">تنبيه: نتائج الخرائط تأتي من خدمة خرائط خارجية وقد تحتاج إلى التحقق من العنوان وساعات العمل قبل الذهاب. الإعلانات التي تضيفها هذه النسخة تحفظ على هذا الهاتف فقط، ولا تظهر لبقية المستخدمين حتى نربط التطبيق بخادم وقاعدة بيانات.</div>
 </main>
-<footer>ليبيا في خدمتك 🇱🇾 · النسخة التجريبية الأولى</footer>
+<footer>ليبيا في خدمتك 🇱🇾 · النسخة التجريبية المطوّرة</footer>
 <script>
-const results=document.getElementById('results');
-function show(name){
- const city=document.getElementById('city').value;
- results.innerHTML='<div class="result"><strong>'+name+'</strong><p>سيتم عرض خدمات '+name+' في '+city+' هنا بعد إضافة البيانات والتحقق منها.</p><small>هذه ميزة تجريبية وليست دليلاً حياً حالياً.</small></div>';
- results.scrollIntoView({behavior:'smooth',block:'nearest'});
+const $=s=>document.querySelector(s), results=$('#results'), city=$('#city');
+const labels={
+ pharmacy:{title:'الصيدليات',query:'صيدليات'},
+ fuel:{title:'محطات الوقود',query:'محطات وقود'},
+ shops:{title:'المحلات',query:'محلات وأسواق'},
+ transport:{title:'المواصلات',query:'مواصلات سيارات أجرة'},
+ emergency:{title:'الطوارئ',query:'مستشفيات ومراكز إسعاف'}
+};
+city.value=localStorage.getItem('lfk_city')||'طرابلس';
+city.addEventListener('change',()=>{localStorage.setItem('lfk_city',city.value);});
+function mapUrl(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' في '+city.value+' ليبيا');}
+function showMap(key){
+ const item=labels[key]; if(!item)return;
+ results.innerHTML=`<div class="panel"><h3>${item.title} في ${city.value}</h3><p class="muted">افتح نتائج البحث على الخريطة لمشاهدة الأماكن المتاحة. تحقق من البيانات قبل الاعتماد عليها.</p><div class="actions"><a class="linkbtn primary" target="_blank" rel="noopener" href="${mapUrl(item.query)}">فتح الخريطة</a><button class="soft" id="nearby">استخدم موقعي للبحث الأقرب</button></div><p class="muted" id="geoStatus"></p></div>`;
+ $('#nearby').addEventListener('click',()=>{
+  const status=$('#geoStatus');
+  if(!navigator.geolocation){status.textContent='المتصفح لا يدعم تحديد الموقع.';return;}
+  status.textContent='جارٍ تحديد موقعك...';
+  navigator.geolocation.getCurrentPosition(pos=>{
+   const q=encodeURIComponent(item.query);
+   const url=`https://www.google.com/maps/search/${q}/@${pos.coords.latitude},${pos.coords.longitude},14z`;
+   status.innerHTML=`تم تحديد موقعك. <a target="_blank" rel="noopener" href="${url}">اضغط لعرض الأماكن القريبة على الخريطة</a>`;
+  },()=>status.textContent='تعذر تحديد الموقع. اسمح للمتصفح باستخدام الموقع أو افتح الخريطة حسب مدينتك.',{enableHighAccuracy:true,timeout:10000});
+ });
 }
-document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>show(b.dataset.name)));
-document.getElementById('search').addEventListener('input',e=>{
- const q=e.target.value.trim();
+function getAds(){try{return JSON.parse(localStorage.getItem('lfk_ads')||'[]')}catch{return []}}
+function saveAds(ads){localStorage.setItem('lfk_ads',JSON.stringify(ads))}
+function showAds(){
+ const ads=getAds();
+ results.innerHTML=`<div class="panel"><h3>📣 الإعلانات</h3><p class="muted">أضف إعلان بيع أو شراء أو خدمة. سيُحفظ على هذا الجهاز في الوقت الحالي.</p>
+ <form id="adForm">
+ <label class="label" for="adTitle">عنوان الإعلان</label><input id="adTitle" maxlength="65" required placeholder="مثال: هاتف للبيع">
+ <label class="label" for="adType">نوع الإعلان</label><select id="adType"><option>بيع</option><option>شراء</option><option>خدمة</option><option>إيجار</option></select>
+ <label class="label" for="adPrice">السعر (اختياري)</label><input id="adPrice" maxlength="30" placeholder="مثال: 500 دينار">
+ <label class="label" for="adPhone">رقم التواصل</label><input id="adPhone" type="tel" maxlength="20" required placeholder="أدخل رقم هاتفك">
+ <label class="label" for="adDesc">التفاصيل</label><textarea id="adDesc" maxlength="500" placeholder="اكتب تفاصيل الإعلان"></textarea>
+ <button class="primary" type="submit">حفظ الإعلان على هاتفي</button></form><hr><h3>الإعلانات المحفوظة على هذا الجهاز (${ads.length})</h3><div id="adList"></div></div>`;
+ $('#adForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ad={id:Date.now(),title:$('#adTitle').value.trim(),type:$('#adType').value,price:$('#adPrice').value.trim(),phone:$('#adPhone').value.trim(),desc:$('#adDesc').value.trim(),city:city.value};
+  if(!ad.title||!ad.phone)return;
+  const all=getAds();all.unshift(ad);saveAds(all);showAds();
+ });
+ const list=$('#adList');
+ if(!ads.length){list.innerHTML='<p class="muted">لا توجد إعلانات محفوظة بعد.</p>';return;}
+ list.innerHTML=ads.map(a=>`<article class="result"><h3>${escapeHtml(a.title)}</h3><p>${escapeHtml(a.type)} · ${escapeHtml(a.city)} ${a.price?'· '+escapeHtml(a.price):''}</p><p>${escapeHtml(a.desc||'بدون تفاصيل إضافية')}</p><div class="actions"><a class="linkbtn green" href="tel:${encodeURIComponent(a.phone)}">اتصال</a><button class="soft" data-share="${a.id}">مشاركة</button><button class="danger" data-delete="${a.id}">حذف</button></div><small class="muted">رقم التواصل: ${escapeHtml(a.phone)}</small></article>`).join('');
+ list.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{saveAds(getAds().filter(a=>a.id!==Number(b.dataset.delete)));showAds();}));
+ list.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',async()=>{
+  const a=getAds().find(x=>x.id===Number(b.dataset.share));if(!a)return;
+  const msg=`${a.title}\n${a.type} - ${a.city}\n${a.price}\n${a.desc}\nللتواصل: ${a.phone}`;
+  if(navigator.share){try{await navigator.share({title:a.title,text:msg})}catch{}}
+  else{try{await navigator.clipboard.writeText(msg);alert('تم نسخ الإعلان. يمكنك إرساله عبر واتساب.')}catch{alert(msg)}}
+ }));
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function show(key){
+ if(key==='ads'){showAds();return;}
+ if(key==='emergency'){showMap('emergency');return;}
+ showMap(key);
+}
+document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>show(b.dataset.key)));
+$('#search').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLowerCase();
  if(!q){results.innerHTML='';return;}
- const matches=[...document.querySelectorAll('.tile')].filter(b=>b.dataset.name.includes(q));
- results.innerHTML=matches.length?matches.map(b=>'<div class="result">'+b.dataset.name+'</div>').join(''):'<div class="result">لا توجد أقسام مطابقة في النسخة التجريبية.</div>';
+ const match=Object.entries(labels).filter(([k,v])=>(v.title+' '+v.query).toLowerCase().includes(q));
+ const adMatch=getAds().filter(a=>(a.title+' '+a.desc+' '+a.city).toLowerCase().includes(q));
+ let out=match.map(([k,v])=>`<div class="result"><strong>${v.title}</strong><div class="actions"><button class="primary" data-open="${k}">فتح الخدمة</button></div></div>`).join('');
+ if('الإعلانات'.includes(q)||adMatch.length)out+=`<div class="result"><strong>الإعلانات المحفوظة (${adMatch.length})</strong>${adMatch.map(a=>`<p>${escapeHtml(a.title)} · ${escapeHtml(a.city)}</p>`).join('')}</div>`;
+ results.innerHTML=out||'<div class="result">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</div>';
+ results.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.open)));
 });
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
 </script>
-<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.error));}</script>
-</body>
-</html>
+</body></html>
