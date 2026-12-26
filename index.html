@@ -81,36 +81,91 @@ function showMap(key){
   },()=>status.textContent='تعذر تحديد الموقع. اسمح للمتصفح باستخدام الموقع أو افتح الخريطة حسب مدينتك.',{enableHighAccuracy:true,timeout:10000});
  });
 }
-function getAds(){try{return JSON.parse(localStorage.getItem('lfk_ads')||'[]')}catch{return []}}
-function saveAds(ads){localStorage.setItem('lfk_ads',JSON.stringify(ads))}
-function showAds(){
- const ads=getAds();
- results.innerHTML=`<div class="panel"><h3>📣 الإعلانات</h3><p class="muted">أضف إعلان بيع أو شراء أو خدمة. سيُحفظ على هذا الجهاز في الوقت الحالي.</p>
+let adsCache = [];
+
+async function getAds(){
+  const { data, error } = await supabaseClient
+    .from('ads')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if(error){
+    console.error(error);
+    alert('تعذر تحميل الإعلانات');
+    return adsCache;
+  }
+
+  adsCache = (data || []).map(a => ({
+    id: a.id,
+    title: a.title,
+    type: a.type,
+    price: a.price || '',
+    phone: a.phone,
+    desc: a.details || '',
+    city: a.city
+  }));
+
+  return adsCache;
+}
+
+async function showAds(){
+ const ads = await getAds();
+ results.innerHTML=`<div class="panel"><h3>📣 الإعلانات</h3><p class="muted">أضف إعلان بيع أو شراء أو خدمة. سيتم نشر الإعلان ليظهر لجميع مستخدمي التطبيق بعد التحقق من البيانات.</p>
  <form id="adForm">
  <label class="label" for="adTitle">عنوان الإعلان</label><input id="adTitle" maxlength="65" required placeholder="مثال: هاتف للبيع">
  <label class="label" for="adType">نوع الإعلان</label><select id="adType"><option>بيع</option><option>شراء</option><option>خدمة</option><option>إيجار</option></select>
  <label class="label" for="adPrice">السعر (اختياري)</label><input id="adPrice" maxlength="30" placeholder="مثال: 500 دينار">
  <label class="label" for="adPhone">رقم التواصل</label><input id="adPhone" type="tel" maxlength="20" required placeholder="أدخل رقم هاتفك">
  <label class="label" for="adDesc">التفاصيل</label><textarea id="adDesc" maxlength="500" placeholder="اكتب تفاصيل الإعلان"></textarea>
- <button class="primary" type="submit">حفظ الإعلان على هاتفي</button></form><hr><h3>الإعلانات المحفوظة على هذا الجهاز (${ads.length})</h3><div id="adList"></div></div>`;
- $('#adForm').addEventListener('submit',e=>{
+ <button class="primary" type="submit">نشر الإعلان</button></form><hr><h3>الإعلانات المنشورة (${ads.length})</h3><div id="adList"></div></div>`;
+ $('#adForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const ad={id:Date.now(),title:$('#adTitle').value.trim(),type:$('#adType').value,price:$('#adPrice').value.trim(),phone:$('#adPhone').value.trim(),desc:$('#adDesc').value.trim(),city:city.value};
   if(!ad.title||!ad.phone)return;
-  const all=getAds();all.unshift(ad);saveAds(all);showAds();
+  const newAd = {
+  title: ad.title,
+  type: ad.type,
+  price: ad.price,
+  phone: ad.phone,
+  details: ad.desc,
+  city: ad.city
+};
+
+const { error } = await supabaseClient.from('ads').insert([newAd]);
+
+if(error){
+  console.error(error);
+  alert('تعذر نشر الإعلان. حاول مرة أخرى.');
+  return;
+}
+
+await showAds();
  });
  const list=$('#adList');
- if(!ads.length){list.innerHTML='<p class="muted">لا توجد إعلانات محفوظة بعد.</p>';return;}
- list.innerHTML=ads.map(a=>`<article class="result"><h3>${escapeHtml(a.title)}</h3><p>${escapeHtml(a.type)} · ${escapeHtml(a.city)} ${a.price?'· '+escapeHtml(a.price):''}</p><p>${escapeHtml(a.desc||'بدون تفاصيل إضافية')}</p><div class="actions"><a class="linkbtn green" href="tel:${encodeURIComponent(a.phone)}">اتصال</a><button class="soft" data-share="${a.id}">مشاركة</button><button class="danger" data-delete="${a.id}">حذف</button></div><small class="muted">رقم التواصل: ${escapeHtml(a.phone)}</small></article>`).join('');
- list.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{saveAds(getAds().filter(a=>a.id!==Number(b.dataset.delete)));showAds();}));
+ if(!ads.length){list.innerHTML='<p class="muted">لا توجد إعلانات منشورة بعد.</p>';return;}
+ list.innerHTML=ads.map(a=>`<article class="result"><h3>${escapeHtml(a.title)}</h3><p>${escapeHtml(a.type)} · ${escapeHtml(a.city)} ${a.price?'· '+escapeHtml(a.price):''}</p><p>${escapeHtml(a.desc||'بدون تفاصيل إضافية')}</p><div class="actions"><a class="linkbtn green" href="tel:${encodeURIComponent(a.phone)}">اتصال</a><button class="soft" data-share="${a.id}">مشاركة</button></div><small class="muted">رقم التواصل: ${escapeHtml(a.phone)}</small></article>`).join('');
  list.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',async()=>{
-  const a=getAds().find(x=>x.id===Number(b.dataset.share));if(!a)return;
-  const msg=`${a.title}\n${a.type} - ${a.city}\n${a.price}\n${a.desc}\nللتواصل: ${a.phone}`;
-  if(navigator.share){try{await navigator.share({title:a.title,text:msg})}catch{}}
-  else{try{await navigator.clipboard.writeText(msg);alert('تم نسخ الإعلان. يمكنك إرساله عبر واتساب.')}catch{alert(msg)}}
- }));
+  const a = adsCache.find(x => String(x.id) === String(b.dataset.share));
+  if(!a)return;
+
+  const msg = `${a.title}\n${a.type} - ${a.city}\n${a.price}\n${a.desc}\nللتواصل: ${a.phone}`;
+
+  if(navigator.share){
+    try{await navigator.share({title:a.title,text:msg})}catch{}
+  }else{
+    try{
+      await navigator.clipboard.writeText(msg);
+      alert('تم نسخ الإعلان. يمكنك إرساله عبر واتساب.');
+    }catch{
+      alert(msg);
+    }
+  }
+}));
+ 
 }
+
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ getAds();
 function show(key){
  if(key==='ads'){showAds();return;}
  if(key==='emergency'){showMap('emergency');return;}
@@ -121,7 +176,7 @@ $('#search').addEventListener('input',e=>{
  const q=e.target.value.trim().toLowerCase();
  if(!q){results.innerHTML='';return;}
  const match=Object.entries(labels).filter(([k,v])=>(v.title+' '+v.query).toLowerCase().includes(q));
- const adMatch=getAds().filter(a=>(a.title+' '+a.desc+' '+a.city).toLowerCase().includes(q));
+ const adMatch=adsCache.filter(a=>(a.title+' '+a.desc+' '+a.city).toLowerCase().includes(q));
  let out=match.map(([k,v])=>`<div class="result"><strong>${v.title}</strong><div class="actions"><button class="primary" data-open="${k}">فتح الخدمة</button></div></div>`).join('');
  if('الإعلانات'.includes(q)||adMatch.length)out+=`<div class="result"><strong>الإعلانات المحفوظة (${adMatch.length})</strong>${adMatch.map(a=>`<p>${escapeHtml(a.title)} · ${escapeHtml(a.city)}</p>`).join('')}</div>`;
  results.innerHTML=out||'<div class="result">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</div>';
