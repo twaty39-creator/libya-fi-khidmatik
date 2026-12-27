@@ -87,6 +87,7 @@ async function getAds(){
   const { data, error } = await supabaseClient
     .from('ads')
     .select('*')
+   .eq('status', 'approved')
     .order('created_at', { ascending: false });
 
   if(error){
@@ -157,6 +158,7 @@ if(error){
   return;
 }
 
+alert('تم استلام إعلانك بنجاح، وهو الآن بانتظار المراجعة والموافقة قبل ظهوره للجميع.');
 await showAds();
  });
  const list=$('#adList');
