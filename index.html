@@ -121,7 +121,25 @@ async function showAds(){
  $('#adForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const ad={id:Date.now(),title:$('#adTitle').value.trim(),type:$('#adType').value,price:$('#adPrice').value.trim(),phone:$('#adPhone').value.trim(),desc:$('#adDesc').value.trim(),city:city.value};
-  if(!ad.title||!ad.phone)return;
+ if(ad.title.length < 5){
+  alert('عنوان الإعلان يجب ألا يقل عن 5 أحرف');
+  return;
+}
+
+const phoneDigits = ad.phone.replace(/\D/g,'');
+
+if(phoneDigits.length < 8 || phoneDigits.length > 15){
+  alert('يرجى إدخال رقم هاتف صحيح');
+  return;
+}
+  if(ad.desc.length < 5){
+  alert('يرجى كتابة تفاصيل الإعلان بشكل أوضح');
+  return;
+}
+  if(!ad.city){
+  alert('يرجى اختيار المدينة');
+  return;
+}
   const newAd = {
   title: ad.title,
   type: ad.type,
