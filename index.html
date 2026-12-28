@@ -56,6 +56,15 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  const SUPABASE_URL = 'https://ntglvocsxoitpfxbyoma.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_HiYYf1zG5lQUX2zw6rs3IA_ESLvOanJ';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+ let currentUser = null;
+
+async function checkAdmin(){
+  const { data } = await supabaseClient.auth.getUser();
+  currentUser = data.user;
+
+  return currentUser &&
+    currentUser.app_metadata?.role === 'admin';
+}
 const $=s=>document.querySelector(s), results=$('#results'), city=$('#city');
 const labels={
  pharmacy:{title:'الصيدليات',query:'صيدليات'},
