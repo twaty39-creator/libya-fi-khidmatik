@@ -192,6 +192,51 @@ await showAds();
 }));
  
 }
+async function showPasswordReset(){
+  results.innerHTML=`
+    <div class="panel">
+      <h3>🔐 تغيير كلمة المرور</h3>
+      <label class="label">كلمة المرور الجديدة</label>
+      <input id="newPassword" type="password" placeholder="6 أحرف على الأقل">
+      <label class="label">تأكيد كلمة المرور</label>
+      <input id="confirmPassword" type="password" placeholder="أعد كتابة كلمة المرور">
+      <button class="primary" id="savePassword">حفظ كلمة المرور</button>
+      <p id="passwordMessage"></p>
+    </div>`;
+
+  $('#savePassword').addEventListener('click',async()=>{
+    const password=$('#newPassword').value;
+    const confirm=$('#confirmPassword').value;
+    const message=$('#passwordMessage');
+
+    if(password.length<6){
+      message.textContent='كلمة المرور يجب أن تكون 6 أحرف على الأقل.';
+      return;
+    }
+
+    if(password!==confirm){
+      message.textContent='كلمتا المرور غير متطابقتين.';
+      return;
+    }
+
+    const {error}=await supabaseClient.auth.updateUser({
+      password:password
+    });
+
+    if(error){
+      message.textContent='تعذر تغيير كلمة المرور. حاول مجدداً.';
+      return;
+    }
+
+    message.textContent='تم تغيير كلمة المرور بنجاح. يمكنك دخول لوحة المدير.';
+  });
+}
+
+supabaseClient.auth.onAuthStateChange((event)=>{
+  if(event==='PASSWORD_RECOVERY'){
+    showPasswordReset();
+  }
+}); 
  async function adminPanel(){
   const isAdmin = await checkAdmin();
 
