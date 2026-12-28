@@ -286,6 +286,9 @@ function show(key){
  if(key==='emergency'){showMap('emergency');return;}
  showMap(key);
 }
+ if(window.location.search.includes('admin')){
+  adminPanel();
+}
  document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>show(b.dataset.key)));
 $('#search').addEventListener('input',e=>{
  const q=e.target.value.trim().toLowerCase();
