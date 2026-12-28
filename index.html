@@ -192,15 +192,101 @@ await showAds();
 }));
  
 }
+ async function adminPanel(){
+  const isAdmin = await checkAdmin();
+
+  if(!isAdmin){
+    results.innerHTML = `
+      <div class="panel">
+        <h3>🔐 دخول المدير</h3>
+        <input id="adminEmail" type="email" placeholder="البريد الإلكتروني">
+        <input id="adminPassword" type="password" placeholder="كلمة المرور">
+        <button class="primary" id="adminLogin">تسجيل الدخول</button>
+        <p id="adminMessage"></p>
+      </div>`;
+
+    $('#adminLogin').addEventListener('click',async()=>{
+      const {error} = await supabaseClient.auth.signInWithPassword({
+        email:$('#adminEmail').value.trim(),
+        password:$('#adminPassword').value
+      });
+
+      if(error){
+        $('#adminMessage').textContent='بيانات الدخول غير صحيحة.';
+        return;
+      }
+
+      if(await checkAdmin()){
+        await adminPanel();
+      }else{
+        await supabaseClient.auth.signOut();
+        $('#adminMessage').textContent='هذا الحساب ليس حساب مدير.';
+      }
+    });
+    return;
+  }
+
+  const {data,error} = await supabaseClient
+    .from('ads')
+    .select('*')
+    .eq('status','pending')
+    .order('created_at',{ascending:false});
+
+  if(error){
+    results.innerHTML='<div class="panel">تعذر تحميل الإعلانات.</div>';
+    return;
+  }
+
+  results.innerHTML=`
+    <div class="panel">
+      <h3>لوحة المدير</h3>
+      <button class="soft" id="adminLogout">تسجيل الخروج</button>
+      <h3>الإعلانات المعلقة (${data.length})</h3>
+      <div id="pendingAds"></div>
+    </div>`;
+
+  $('#adminLogout').addEventListener('click',async()=>{
+    await supabaseClient.auth.signOut();
+    currentUser=null;
+    await adminPanel();
+  });
+
+  $('#pendingAds').innerHTML=data.length ? data.map(a=>`
+    <article class="result">
+      <h3>${escapeHtml(a.title)}</h3>
+      <p>${escapeHtml(a.city)} · ${escapeHtml(a.type)}</p>
+      <p>${escapeHtml(a.details || '')}</p>
+      <button class="primary" data-approve="${a.id}">اعتماد الإعلان</button>
+    </article>
+  `).join('') : '<p>لا توجد إعلانات معلقة.</p>';
+
+  document.querySelectorAll('[data-approve]').forEach(b=>{
+    b.addEventListener('click',async()=>{
+      const {error} = await supabaseClient
+        .from('ads')
+        .update({status:'approved'})
+        .eq('id',b.dataset.approve);
+
+      if(error){
+        alert('تعذر اعتماد الإعلان.');
+        return;
+      }
+
+      alert('تم اعتماد الإعلان.');
+      await adminPanel();
+    });
+  });
+}
 
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  getAds();
 function show(key){
  if(key==='ads'){showAds();return;}
+ if(key==='admin'){adminPanel();return;}
  if(key==='emergency'){showMap('emergency');return;}
  showMap(key);
 }
-document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>show(b.dataset.key)));
+ document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>show(b.dataset.key)));
 $('#search').addEventListener('input',e=>{
  const q=e.target.value.trim().toLowerCase();
  if(!q){results.innerHTML='';return;}
