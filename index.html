@@ -232,11 +232,11 @@ async function showPasswordReset(){
   });
 }
 
-supabaseClient.auth.onAuthStateChange((event)=>{
-  if(event==='PASSWORD_RECOVERY'){
-    showPasswordReset();
+supabaseClient.auth.onAuthStateChange(async (event, session) => {
+  if(event === 'PASSWORD_RECOVERY' && session){
+    await showPasswordReset();
   }
-}); 
+});
  async function adminPanel(){
   const isAdmin = await checkAdmin();
 
