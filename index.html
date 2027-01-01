@@ -152,13 +152,40 @@ if(phoneDigits.length < 8 || phoneDigits.length > 15){
   alert('يرجى اختيار المدينة');
   return;
 }
+  const imageFile = $('#adImage').files[0];
+let imageUrl = '';
+
+if (imageFile) {
+  if (imageFile.size > 5 * 1024 * 1024) {
+    alert('حجم الصورة يجب ألا يتجاوز 5 ميجابايت');
+    return;
+  }
+
+  const filePath = `${Date.now()}-${imageFile.name.replace(/[^a-zA-Z0-9.-]/g, '-')}`;
+
+  const { error: uploadError } = await supabaseClient.storage
+    .from('ad-images')
+    .upload(filePath, imageFile);
+
+  if (uploadError) {
+    alert('تعذر رفع الصورة: ' + uploadError.message);
+    return;
+  }
+
+  const { data: publicData } = supabaseClient.storage
+    .from('ad-images')
+    .getPublicUrl(filePath);
+
+  imageUrl = publicData.publicUrl;
+}
   const newAd = {
   title: ad.title,
   type: ad.type,
   price: ad.price,
   phone: ad.phone,
-  details: ad.desc,
-  city: ad.city
+details: ad.desc,
+image_url: imageUrl,
+city: ad.city
 };
 
 const { error } = await supabaseClient.from('ads').insert([newAd]);
