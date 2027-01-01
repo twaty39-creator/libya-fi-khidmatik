@@ -125,6 +125,8 @@ async function showAds(){
  <label class="label" for="adTitle">عنوان الإعلان</label><input id="adTitle" maxlength="65" required placeholder="مثال: هاتف للبيع">
  <label class="label" for="adType">نوع الإعلان</label><select id="adType"><option>بيع</option><option>شراء</option><option>خدمة</option><option>إيجار</option></select>
  <label class="label" for="adPrice">السعر (اختياري)</label><input id="adPrice" maxlength="30" placeholder="مثال: 500 دينار">
+ <label class="label" for="adImage">صورة الإعلان (اختياري)</label>
+<input id="adImage" type="file" accept="image/*">
  <label class="label" for="adPhone">رقم التواصل</label><input id="adPhone" type="tel" maxlength="20" required placeholder="أدخل رقم هاتفك">
  <label class="label" for="adDesc">التفاصيل</label><textarea id="adDesc" maxlength="500" placeholder="اكتب تفاصيل الإعلان"></textarea>
  <button class="primary" type="submit">نشر الإعلان</button></form><hr><h3>الإعلانات المنشورة (${ads.length})</h3><div id="adList"></div></div>`;
